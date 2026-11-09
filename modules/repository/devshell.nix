@@ -7,11 +7,15 @@
     inputs.devshell.flakeModule
   ];
 
-  perSystem = {config, ...}: {
+  perSystem = {
+    config,
+    pkgs,
+    ...
+  }: {
     devshells.default = {
       devshell.startup.pre-commit.text = config.pre-commit.installationScript;
 
-      packages = [config.pre-commit.settings.package];
+      packages = [config.pre-commit.settings.package] ++ (with pkgs; [sops]);
 
       commands = [
         {
