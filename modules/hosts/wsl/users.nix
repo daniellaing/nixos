@@ -1,7 +1,7 @@
-{config, ...}: {
+{config, ...} @ outer: {
   hosts.wsl.users = {
-    daniel = {
-      imports = with config.users.daniel; [
+    daniel = {config, ...}: {
+      imports = with outer.config.users.daniel; [
         core
         base
 
@@ -17,6 +17,19 @@
           "wheel"
           "sops"
         ];
+      };
+
+      sops.secrets = {
+        "accord-ssh/id_ed25519.pub" = {
+          owner = config.users.users.daniel.name;
+          group = config.users.users.daniel.group;
+          path = "/home/daniel/.ssh/id_ed25519.pub";
+        };
+        "accord-ssh/id_ed25519" = {
+          owner = config.users.users.daniel.name;
+          group = config.users.users.daniel.group;
+          path = "/home/daniel/.ssh/id_ed25519";
+        };
       };
     };
   };

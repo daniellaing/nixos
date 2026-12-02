@@ -58,15 +58,15 @@ in {
       name = scriptName;
       runtimeInputs = with pkgs; [
         coreutils # chown chmod cat cp
-        sops
-        # (
-        #   sops.overrideAttrs (finalAttrs: prevAttrs: {
-        #     pname = prevAttrs.pname + "-patched";
-        #     patches =
-        #       (prevAttrs.patches or [])
-        #       ++ [(lib.path.append rootPath "modules/aspects/sops/2262.patch")];
-        #   })
-        # )
+        # sops
+        (
+          sops.overrideAttrs (finalAttrs: prevAttrs: {
+            pname = prevAttrs.pname + "-patched";
+            patches =
+              (prevAttrs.patches or [])
+              ++ [(lib.path.append rootPath "modules/aspects/sops/2262.patch")];
+          })
+        )
       ];
       text = ''
         usage() { printf "Usage:\n\t%s [secrets-directory] [public-key-path] [private-key-path]\n" "$0" 1>&2; exit 1; }
