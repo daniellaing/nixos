@@ -101,6 +101,8 @@ jobs:
 
       - name: Fetch current PR's branch
         if: steps.open_pr_info.outputs.number
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
         run: |
           git fetch origin "$pr_branch"
           git branch --set-upstream-to "origin/$pr_branch"
