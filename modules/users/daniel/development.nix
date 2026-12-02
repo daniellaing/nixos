@@ -8,7 +8,7 @@
       programs.git = {
         enable = true;
         signing = {
-          key = "08218B96DC7385E5BB7CA535D2643BD213BC0FA8";
+          key = "08218B96DC7385E5BB7CA535D2643BD213BC0FA8"; # pragma: allowlist secret
           signByDefault = true;
         };
 

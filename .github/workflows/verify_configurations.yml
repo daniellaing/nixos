@@ -25,7 +25,7 @@ jobs:
         run: |
           nix flake show --json > flake.json
           cfgs="$(jq -c '.nixosConfigurations | keys' < flake.json)"
-          echo "nixos_configurations=$cfgs" >> $GITHUB_OUTPUT
+          echo "nixos_configurations=$cfgs" >> "$GITHUB_OUTPUT"
 
   check_flake:
     name: Check flake

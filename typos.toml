@@ -1,0 +1,3 @@
+[type.xf86]
+extend-glob = ["xf86.nix"]
+extend-ignore-re = ['"Launch Calculater"']

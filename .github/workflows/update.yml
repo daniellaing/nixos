@@ -57,7 +57,7 @@ jobs:
       - name: Install Nix
         uses: cachix/install-nix-action@v32
         with:
-          github_access_token: ${{ steps.token.output.token }}
+          github_access_token: ${{ steps.token.outputs.token }}
 
       - name: Create branch for update
         env:
@@ -72,6 +72,7 @@ jobs:
           GH_TOKEN: ${{ steps.token.outputs.token }}
         run: |
           # Query for info about the already open update PR
+          # shellcheck disable=SC2016
           info=$(
             gh api graphql -F owner='{owner}' -F repo='{repo}' -F branch="$pr_branch" -f query='
               query($owner:String!, $repo:String!, $branch:String!) {
@@ -93,7 +94,7 @@ jobs:
           if [[ -n "$info" ]]; then
             echo "PR info:"
             echo "$info"
-            echo "$info" >> $GITHUB_OUTPUT
+            echo "$info" >> "$GITHUB_OUTPUT"
           else
             echo "No PR is currently open"
           fi
@@ -115,11 +116,11 @@ jobs:
           # This should be a flake.lock bump or a generated-files update
           # We will cherry-pick all commits on the remote _after_ the $base commit
           remote="origin/$pr_branch"
-          base=$(git rev-list --max-count=1 "$remote")
-          commits=( $(git rev-list --reverse "$base..$remote") )
-          if [[ -n "$commits" ]]; then
+          base="$(git rev-list --max-count=1 "$remote")"
+          mapfile -t commits < <(git rev-list --reverse "$base..$remote")
+          if [[ -n "${commits[*]}" ]]; then
             echo "Applying ${#commits[@]} commits..."
-            echo "count=${#commits[@]}" >> $GITHUB_OUTPUT
+            echo "count=${#commits[@]}" >> "$GITHUB_OUTPUT"
             git cherry-pick \
               --strategy-option=theirs \
               --empty=drop \
@@ -138,13 +139,13 @@ jobs:
           else
             remote="origin/$base_branch"
           fi
-          diff=( $(git diff --cached --name-only origin/$base_branch) )
-          if [[ -n "$diff" ]]; then
+          mapfile -t diff < <(git diff --cached --name-only origin/"$base_branch")
+          if [[ -n "${diff[*]}" ]]; then
             echo "${#diff[@]} files different to $remote"
             for file in "${diff[@]}"; do
               echo "- $file"
             done
-            echo "count=${#diff[@]}" >> $GITHUB_OUTPUT
+            echo "count=${#diff[@]}" >> "$GITHUB_OUTPUT"
           else
             echo "No files are different to $remote"
           fi
@@ -212,7 +213,7 @@ jobs:
           )
           echo "PR Info:"
           echo "$pr_info"
-          echo "$pr_info" >> $GITHUB_OUTPUT
+          echo "$pr_info" >> "$GITHUB_OUTPUT"
 
       - name: Print summary
         if: steps.updated_pr.outputs.number
@@ -239,7 +240,7 @@ jobs:
               echo "Re-applied $re_apply_count commits from the existing PR."
             fi
             echo
-          ) >> $GITHUB_STEP_SUMMARY
+          ) >> "$GITHUB_STEP_SUMMARY"
 
       - name: Print cancellation summary
         if: (!steps.updated_pr.outputs.number)
@@ -263,5 +264,5 @@ jobs:
               echo "Re-applied $re_apply_count commits from the existing PR."
             fi
             echo
-          ) >> $GITHUB_STEP_SUMMARY
+          ) >> "$GITHUB_STEP_SUMMARY"
 
