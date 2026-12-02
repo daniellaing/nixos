@@ -3,6 +3,7 @@ name: Update Flake Inputs
 on:
   schedule:
     - cron: "0 3 * * 3" # Wednesday morning 3am
+      timezone: "Europe/London"
   workflow_dispatch:
 
 concurrency:
