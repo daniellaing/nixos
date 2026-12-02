@@ -93,7 +93,7 @@
     powerManagement.cpuFreqGovernor = lib.mkDefault "powersave";
     hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 
-    # Cooling and battery managment
+    # Cooling and battery management
     services.thermald.enable = true;
     services.tlp = {
       enable = true;

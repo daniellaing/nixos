@@ -168,7 +168,7 @@ jobs:
           (
             echo "# Weekly flake update"
             echo ''
-            echo "Week begining $(date --date='last Sunday' +'%d/%m/%Y, week %V')"
+            echo "Week beginning $(date --date='last Sunday' +'%d/%m/%Y, week %V')"
             echo ''
             echo '<details>'
             echo '<summary>Lock file updates</summary>'

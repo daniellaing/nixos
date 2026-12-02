@@ -138,7 +138,7 @@ in {
             applicationRight = "switch to application, right";
             book = "Launch bookreader";
             cD = "Launch CD/DVD player";
-            calculater = "Launch Calculater";
+            calculater = "Launch Calculater"; # typos: ignore
             clear = "Clear window, screen";
             close = "Close window";
             copy = "Copy selection";
@@ -154,8 +154,8 @@ in {
             logOff = "Log off system";
             market = "??";
             meeting = "enter meeting in calendar";
-            menuKB = "distingush keyboard from PB";
-            menuPB = "distinuish PB from keyboard";
+            menuKB = "distinguish keyboard from PB";
+            menuPB = "distinguish PB from keyboard";
             mySites = "Favourites";
             new = "New (folder, document...";
             news = "News";
@@ -172,7 +172,7 @@ in {
             rotationKB = "don't use";
             save = "Save (file, document, state";
             scrollUp = "Scroll window/contents up";
-            scrollDown = "Scrool window/contentd down";
+            scrollDown = "Scroll window/contentd down";
             scrollClick = "Use XKB mousekeys instead";
             send = "Send mail, file, object";
             spell = "Spell checker";

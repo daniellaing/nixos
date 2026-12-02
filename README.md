@@ -10,7 +10,7 @@
     * Possible also inject nix config to let host be built as vm
 - Status bar
 - Launcher script
-- Other 'dmenu' scritps
+- Other 'dmenu' scripts
   - Network selector
 - Email
 - Server

@@ -1,3 +1,2 @@
-[type.xf86]
-extend-glob = ["xf86.nix"]
-extend-ignore-re = ['"Launch Calculater"']
+[default]
+extend-ignore-re = [ '(?m)^\s*calculater\s*=\s*"Launch Calculater";.*$' ]
