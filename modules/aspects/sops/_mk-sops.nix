@@ -20,7 +20,7 @@
       toRelativePath
       splitPath
     ])
-    (lib.fileContents p);
+    (builtins.readFile p);
   # 6;
   concatPathsToAttrs = l: lib.foldl' lib.recursiveUpdate {} (map readPathToAttrs l);
 in (lib.pipe root [

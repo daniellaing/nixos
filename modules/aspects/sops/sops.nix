@@ -5,7 +5,7 @@
   ...
 }: let
   sopsDir = "/var/lib/sops";
-  scriptName = "init-sops";
+  scriptName = "write-sops";
   defaultSopsFormat = "json";
   # ------------
   sopsFilename = "secrets.${defaultSopsFormat}";
@@ -20,6 +20,7 @@ in {
     self',
     lib,
     pkgs,
+    # config,
     ...
   }: {
     imports = [inputs.sops-nix.nixosModules.default];
@@ -46,7 +47,13 @@ in {
       )
     ];
 
-    environment.systemPackages = (with self'.packages; [init-sops]) ++ (with pkgs; [sops]);
+    environment.systemPackages = (with self'.packages; [write-sops]) ++ (with pkgs; [sops]);
+
+    # _module.args.mkUserSecret = user: cfg: (lib.recursiveUpdate {
+    #     owner = config.users.users."${user}".name;
+    #     group = config.users.users."${user}".group;
+    #   }
+    #   cfg);
   });
 
   perSystem = {
