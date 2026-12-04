@@ -1,2 +1,6 @@
 [default]
 extend-ignore-re = [ '(?m)^\s*calculater\s*=\s*"Launch Calculater";.*$' ]
+
+[type.patch]
+extend-glob = ["*.patch"]
+check-file = false

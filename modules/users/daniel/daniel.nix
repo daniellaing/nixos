@@ -58,6 +58,7 @@
           xf86
         ])
         ++ (with config.users.daniel; [
+          sops
           syncthing
           zsh
         ]);
