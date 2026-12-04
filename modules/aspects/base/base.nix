@@ -9,7 +9,6 @@
     {
       imports = with config.modules; [
         sops
-        sops-hm
         syncthing
         xf86
       ];
