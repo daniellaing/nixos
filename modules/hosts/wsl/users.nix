@@ -19,42 +19,16 @@
         ];
       };
 
-      # sops.secrets = {
-      #   # Accord
-      #   "accord-ssh/id_ed25519.pub" = {
-      #     owner = config.users.users.daniel.name;
-      #     group = config.users.users.daniel.group;
-      #     path = "/home/daniel/.ssh/id_ed25519.pub";
-      #   };
-      #   "accord-ssh/id_ed25519" = {
-      #     owner = config.users.users.daniel.name;
-      #     group = config.users.users.daniel.group;
-      #     path = "/home/daniel/.ssh/id_ed25519";
-      #   };
-      #
-      #   "accord-ssh/id_mldsa44_ed25519.pub" = {
-      #     owner = config.users.users.daniel.name;
-      #     group = config.users.users.daniel.group;
-      #     path = "/home/daniel/.ssh/id_mldsa44_ed25519.pub";
-      #   };
-      #   "accord-ssh/id_mldsa44_ed25519" = {
-      #     owner = config.users.users.daniel.name;
-      #     group = config.users.users.daniel.group;
-      #     path = "/home/daniel/.ssh/id_mldsa44_ed25519";
-      #   };
-      #
-      #   # Personal
-      #   "personal-ssh/id_ed25519.pub" = {
-      #     owner = config.users.users.daniel.name;
-      #     group = config.users.users.daniel.group;
-      #     path = "/home/daniel/.ssh/id_ed25519_personal.pub";
-      #   };
-      #   "personal-ssh/id_ed25519" = {
-      #     owner = config.users.users.daniel.name;
-      #     group = config.users.users.daniel.group;
-      #     path = "/home/daniel/.ssh/id_ed25519_personal";
-      #   };
-      # };
+      home-manager.users.daniel = {config, ...}: {
+        sops.secrets = {
+          "accord-ssh/id_ed25519.pub" = {
+            path = "${config.home.homeDirectory}/.ssh/id_ed25519.pub";
+          };
+          "accord-ssh/id_ed25519" = {
+            path = "${config.home.homeDirectory}/.ssh/id_ed25519";
+          };
+        };
+      };
     };
   };
 }
