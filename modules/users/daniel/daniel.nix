@@ -55,6 +55,7 @@
     }: {
       imports =
         (with config.modules; [
+          sops
           xf86
         ])
         ++ (with config.users.daniel; [
