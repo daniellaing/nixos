@@ -103,7 +103,7 @@
         )
 
         # ---   tmux   ---
-        {
+        ({config, ...}: {
           programs.tmux = {
             enable = true;
             escapeTime = 10;
@@ -131,9 +131,13 @@
               set -g allow-passthrough on
               set -ga update-environment TERM
               set -ga update-environment TERM_PROGRAM
+
+              # Other
+              set-option -g focus-events on
+              set-option -a terminal-features '${config.home.sessionVariables.TERM or "xterm-256colour"}:RGB'
             '';
           };
-        }
+        })
 
         # ---   Yazi   ---
         {
